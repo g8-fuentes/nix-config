@@ -19,7 +19,7 @@
         };
       }
       {
-        action = "qa<CR>";
+        action = ":qa<CR>";
         key = "Q";
         mode = [ "n" ];
         options = {

@@ -7,7 +7,8 @@
 {
 
   imports = [
-    ./khal.nix
+    ./aerc.nix
+    ./cava.nix
     ./ncspot.nix
   ];
   programs = {
@@ -33,13 +34,8 @@
     feh.enable = true;
     jq.enable = true;
     lsd.enable = true;
-    ncmpcpp = {
-      package = pkgs.ncmpcpp.override { visualizerSupport = true; };
-      enable = false;
-    };
     rtorrent.enable = true;
     translate-shell.enable = true;
-    yt-dlp.enable = false;
     yazi = {
       enable = true;
       package = pkgs.yazi;

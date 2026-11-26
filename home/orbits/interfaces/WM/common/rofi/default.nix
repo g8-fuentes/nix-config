@@ -10,19 +10,16 @@
     enable = true;
     terminal = "kitty";
     theme = (import ./theme.nix { inherit config lib; });
+    # plugins de verdade (modi .so, carregados pelo wrapper do rofi)
     plugins = with pkgs; [
-      rofi-bluetooth
+      rofi-calc
       rofi-emoji
-      rofi-power-menu
-      rofi-pulse-select
-      rofi-systemd
     ];
   };
 
+  # estes sao scripts chamados direto pelos keybinds -> precisam estar no PATH
   home.packages = with pkgs; [
     rofi-bluetooth
-    rofi-calc
-    rofi-emoji
     rofi-power-menu
     rofi-pulse-select
     rofi-systemd

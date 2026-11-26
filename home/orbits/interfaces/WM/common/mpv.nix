@@ -2,12 +2,10 @@
   programs.mpv = {
     enable = true;
     config = {
-      hwdec = "nvdec";
+      hwdec = "auto-safe";
       vo = "gpu";
-      profile = "gpu-hq";
-      ytdl-format = "bestvideo+bestaudio";
     };
-    defaultProfiles = [ "gpu-hq" ];
+    defaultProfiles = [ "high-quality" ];
     scripts = [ pkgs.mpvScripts.mpris ];
   };
 }

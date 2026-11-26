@@ -18,16 +18,15 @@
   };
   home.packages = with pkgs; [
     claude-code
-    discord
-    evolution
-    flameshot
-    figma-linux
-    figma-agent
-    fontpreview
-    gimp
     onlyoffice-desktopeditors
-    pavucontrol
 
+    # Discord: vesktop embrulha o web app oficial com login normal -- nada de
+    # user token, que e o que da ban. Escolhido no lugar do webcord porque
+    # este esta preso no electron 41 (EOL, marcado insecure no nixpkgs).
+    vesktop
+
+    # mixer de audio em TUI, no lugar do pavucontrol
+    pulsemixer
   ];
 
 }

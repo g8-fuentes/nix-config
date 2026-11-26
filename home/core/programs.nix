@@ -86,29 +86,28 @@ in
       autosuggestion.enable = true;
       enableCompletion = true;
       syntaxHighlighting.enable = true;
-      ${if options.programs.zsh ? initContent then "initContent" else "initExtra"} =
-        ''
-          unset -v SSH_ASKPASS
-        ''
-        + lib.optionalString (options ? sops) ''
-          export GITHUB_TOKEN=$(cat ${config.sops.secrets.github-token.path})
-        ''
-        + ''
-          if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
-            fastfetch
-          fi
-        '';
+      ${if options.programs.zsh ? initContent then "initContent" else "initExtra"} = ''
+        unset -v SSH_ASKPASS
+      ''
+      + lib.optionalString (options ? sops) ''
+        export GITHUB_TOKEN=$(cat ${config.sops.secrets.github-token.path})
+      ''
+      + ''
+        if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
+          fastfetch
+        fi
+      '';
       shellAliases = {
         cjpg = "mogrify -format jpg *.png && rm *.png";
-        pick = "xcolor | hyprpicker";
+        pick = "hyprpicker -a";
         clock = "clock-rs";
         matrix = "cmatrix -b -f -C red";
         climabauru = "girouette -q -c '1h' -L 'pt_BR' -l 'Bauru' -u metric";
         climasp = "girouette -q -c '1h' -L 'pt_BR' -l 'São Paulo' -u metric";
         torrent = "rtorrent";
         feed = "tuifeed";
-        mail = "himalaya -a guifuentes8";
-        mail2 = "himalaya -a gcf";
+        mail = "aerc";
+        mixer = "pulsemixer";
 
         rotate = "echo 0 | sudo tee /sys/class/graphics/fbcon/rotate_all";
         rotate1 = "echo 1 | sudo tee /sys/class/graphics/fbcon/rotate_all";
@@ -117,9 +116,11 @@ in
         rotate4 = "echo 4 | sudo tee /sys/class/graphics/fbcon/rotate_all";
 
         testnet = "speedtest-rs";
-        music = "ncmpcpp";
+        music = "ncspot";
 
-        up = "${if pkgs.stdenv.hostPlatform.isDarwin then "nh darwin switch" else "nh os switch"} && nh home switch";
+        up = "${
+          if pkgs.stdenv.hostPlatform.isDarwin then "nh darwin switch" else "nh os switch"
+        } && nh home switch";
       };
     };
   }

@@ -11,8 +11,7 @@
   config = lib.optionalAttrs (options ? sops) {
     home.packages = [ pkgs.sops ];
     home.activation.reloadSystemdBeforeSops = lib.mkIf pkgs.stdenv.isLinux (
-      lib.hm.dag.entryBetween [ "sops-nix" ] [ "reloadSystemd" ] ''
-      ''
+      lib.hm.dag.entryBetween [ "sops-nix" ] [ "reloadSystemd" ] ""
     );
 
     sops = {
@@ -23,6 +22,5 @@
         github-token = { };
       };
     };
-    systemd.user.services.mbsync.Unit.After = [ "sops-nix.service" ];
   };
 }

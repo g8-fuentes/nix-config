@@ -21,12 +21,7 @@
         "poppler-utils"
         "poppler_utils"
       ]
-      "xdotool"
       "playerctl"
-      [
-        "xprop"
-        "xorg.xprop"
-      ]
       "cacert"
       "wget"
       "usbutils"

@@ -7,19 +7,6 @@
   outputs,
   ...
 }:
-let
-  fromGithub =
-    rev: ref: repo:
-    pkgs.vimUtils.buildVimPlugin {
-      pname = "${lib.strings.sanitizeDerivationName repo}";
-      version = ref;
-      src = builtins.fetchGit {
-        url = "${repo}";
-        ref = ref;
-        rev = rev;
-      };
-    };
-in
 {
   imports = [
     ./keymaps.nix
@@ -61,9 +48,9 @@ in
       web-devicons.enable = true;
     };
 
+    # zen-mode é usado pelo core.presenter do neorg
     extraPlugins = with pkgs.vimPlugins; [
       zen-mode-nvim
-      material-nvim
     ];
 
     extraPackages = outputs.lib.available pkgs [
@@ -92,7 +79,6 @@ in
       backupskip = "/tmp";
       backspace = "start,eol,indent";
       breakindent = true;
-      clipboard = "unnamedplus";
       cmdheight = 1;
       encoding = "utf-8";
       expandtab = true;
@@ -112,7 +98,7 @@ in
       smarttab = true;
       splitbelow = true;
       splitright = true;
-      tabstop = 4;
+      tabstop = 2;
       title = true;
       wrap = true;
     };

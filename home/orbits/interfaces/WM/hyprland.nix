@@ -5,17 +5,12 @@
   ...
 }:
 let
-  cw = ./scripts/cw.sh;
   term = "kitty";
-  startupScript = pkgs.writeShellScriptBin "start" ''
-    wl-clipboard-history -t &
-    systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
-  '';
 in
 {
   imports = [
-    ../../browsers/qutebrowser.nix
     ./common/wayland.nix
+    ./common/mpvpaper.nix
   ];
   services.gnome-keyring.enable = true;
   wayland.windowManager.hyprland = {
@@ -28,9 +23,9 @@ in
       general = {
         gaps_in = 8;
         gaps_out = 16;
-        border_size = 3;
-        "col.active_border" = lib.mkForce "rgba(${config.lib.stylix.colors.base0D}ff)";
-        "col.inactive_border" = lib.mkForce "rgba(${config.lib.stylix.colors.base01}ff)";
+        border_size = 2;
+        "col.active_border" = lib.mkForce "rgba(ff966cff)";
+        "col.inactive_border" = lib.mkForce "rgba(${config.lib.stylix.colors.base0D}ff)";
         resize_on_border = false;
         allow_tearing = false;
         layout = "dwindle";
@@ -61,17 +56,12 @@ in
       dwindle = {
         preserve_split = true;
       };
-      misc = { };
       input = {
         follow_mouse = 1;
         sensitivity = 0;
         touchpad = {
           natural_scroll = false;
         };
-      };
-      device = {
-        name = "epic-mouse-v1";
-        sensitivity = -0.5;
       };
       cursor = {
         no_hardware_cursors = true;
@@ -86,6 +76,12 @@ in
       $term = ${term}
 
       windowrule = match:class ^(kitty)$, suppress_event maximize
+      # sem blur no terminal: é por ele que se vê o wallpaper animado
+      windowrule = match:class ^(kitty)$, no_blur true
+
+      # waybar translúcida: blur só onde a barra tem fundo (namespace = bar "name")
+      layerrule = match:namespace ^(waybar|top)$, blur true
+      layerrule = match:namespace ^(waybar|top)$, ignore_alpha 0.5
 
       bind = $mainMod, Return, exec, $term
       bind = $mainMod, Escape, exit,
@@ -155,29 +151,22 @@ in
       bind = ,Print, exec, grim -g "$(slurp)" - | wl-copy 
       bind = SUPER SHIFT, S, exec, grim -g "$(slurp)" - | wl-copy 
 
-      bind = $mainMod, F1, exec, 
-      bind = $mainMod, F2, exec, 
-      bind = $mainMod, F3, exec, 
-      bind = $mainMod, F4, exec, 
-      bind = $mainMod, F5, exec,
-      bind = $mainMod, F6, exec, 
-      bind = $mainMod, F7, exec, 
-      bind = $mainMod, F8, exec, grim -g "$(slurp)" - | wl-copy 
-      bind = $mainMod, F9, exec, 
-      bind = $mainMod, F10, exec, rofi-bluetooth 
-      bind = $mainMod, F11, exec, rofi-rbw  --clipboarder wl-copy --keybindings 'Ctrl+1:copy:username,Ctrl+2:copy:password,Ctrl+3:copy:totp,Ctrl+4:copy:notes,Ctrl+5:sync'
+      bind = $mainMod, F1, exec, rofi -show calc -modi calc -no-show-match -no-sort
+      bind = $mainMod, F2, exec, rofi -modi emoji -show emoji
+      bind = $mainMod, F8, exec, rofi-systemd
+      bind = $mainMod, F9, exec, rofi-pulse-select sink
+      bind = $mainMod, F10, exec, rofi-bluetooth
+      bind = $mainMod, F11, exec, rofi-rbw --clipboarder wl-copy --keybindings 'Ctrl+1:copy:username,Ctrl+2:copy:password,Ctrl+3:copy:totp,Ctrl+4:copy:notes,Ctrl+5:sync'
       bind = $mainMod, F12, exec, rofi -show p -modi p:rofi-power-menu -lines 6
 
       bind = $mainMod SHIFT, p, exec, ${pkgs.hyprpicker}/bin/hyprpicker -a
-      bind = $mainMod SHIFT, b, exec, qutebrowser;
-      bind = $mainMod SHIFT, m, exec, ${term} -e spotify_player;
-      bind = $mainMod SHIFT, e, exec, ${term} -e nvim;
-      bind = $mainMod SHIFT, f, exec, ${term} -e yazi;
-      bind = $mainMod, W, exec, bash ${cw} change
+      bind = $mainMod SHIFT, b, exec, qutebrowser
+      bind = $mainMod CTRL, b, exec, chromium
+      bind = $mainMod SHIFT, m, exec, ${term} -e ncspot
+      bind = $mainMod SHIFT, e, exec, ${term} -e nvim
+      bind = $mainMod SHIFT, f, exec, ${term} -e yazi
 
-
-      bind = ALT,Space, exec, hyprctl switchxkblayout at-translated-set-2-keyboard next
-      bind = ALT,Space, exec, hyprctl switchxkblayout logitech-usb-receiver nextp
+      bind = ALT, Space, exec, hyprctl switchxkblayout all next
 
     '';
   };

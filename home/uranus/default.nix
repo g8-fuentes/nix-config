@@ -7,8 +7,8 @@
 
     ../orbits/interfaces/WM/hyprland.nix
 
-    ../orbits/browsers/zen-browser.nix
-    ../orbits/browsers/chromium.nix
+    ../orbits/browsers/qutebrowser.nix
+    ../orbits/browsers/firefox.nix
     ../orbits/terminals/kitty.nix
     ../orbits/cli
     ../orbits/neovim
@@ -22,6 +22,9 @@
     kb_layout = "br";
     kb_variant = "abnt2";
   };
+
+  # terminal translúcido para deixar o wallpaper animado aparecer
+  stylix.opacity.terminal = 0.78;
 
   stylix.image = theme.wallpaper "uranus";
 }

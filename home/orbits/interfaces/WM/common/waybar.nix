@@ -18,7 +18,7 @@
           "cpu"
           "memory"
           "temperature"
-          "sway/language"
+          "hyprland/language"
           "keyboard-state"
           "network"
           "pulseaudio"
@@ -51,7 +51,7 @@
             "*" = 9;
           };
         };
-        "sway/language" = {
+        "hyprland/language" = {
           "format" = "{short} {variant}";
         };
         "keyboard-state" = {
@@ -67,34 +67,13 @@
           "icon-size" = 16;
           "spacing" = 10;
         };
-        "sway/mode" = {
-          "format" = ''<span style="italic">{}</span>'';
-        };
-        "sway/scratchpad" = {
-          "format" = "{icon} {count}";
-          "show-empty" = false;
-          "format-icons" = [
-            ""
-            ""
-          ];
-          "tooltip" = true;
-          "tooltip-format" = "{app}= {title}";
-        };
-
-        "idle_inhibitor" = {
-          "format" = "{icon}";
-          "format-icons" = {
-            "activated" = "";
-            "deactivated" = "";
-          };
-        };
         "clock" = {
           "timezone" = "America/Sao_Paulo";
           "format" = "{:%H:%M:%S}";
           interval = 1;
           tooltip = true;
           "tooltip-format" = "{:%d/%m/%Y}";
-          "format-alt" = "{%d-%m-%y}";
+          "format-alt" = "{:%d-%m-%y}";
         };
         "disk" = {
           "interval" = 30;
@@ -110,7 +89,7 @@
           "format" = "󰟁 {}%";
         };
         "temperature" = {
-          "thermal-zone" = 2;
+          "thermal-zone" = 0;
           "critical-threshold" = 80;
           "format-critical" = "{icon} {temperatureC}°C";
           "format" = "{icon} {temperatureC}°C";
@@ -121,7 +100,6 @@
           ];
         };
         "backlight" = {
-          "device" = "acpi_video1";
           "format" = "{icon} {percent}%";
           "format-icons" = [
             ""
@@ -155,16 +133,13 @@
             " "
           ];
         };
-        "battery#bat2" = {
-          "bat" = "BAT2";
-        };
         "network" = {
           "format-wifi" = "  {essid}";
           "format-ethernet" = "󱂇 Connected";
           "tooltip-format" = "{ifname} via {gwaddr}";
           "format-linked" = "{ifname} (No IP)";
           "format-disconnected" = "󰅛 Disconnected";
-          "format-alt" = "{Signal} - {signalStrength}%";
+          "format-alt" = "{essid} - {signalStrength}%";
         };
         "pulseaudio" = {
           "scroll-step" = 1;
@@ -187,79 +162,7 @@
               " "
             ];
           };
-          "on-click" = "pavucontrol";
-        };
-        "cava" = {
-          "framerate" = 120;
-          "autosens" = 0;
-          "sensitivity" = 10;
-          "bars" = 16;
-          "lower_cutoff_freq" = 50;
-          "higher_cutoff_freq" = 10000;
-          "method" = "pulse";
-          "source" = "auto";
-          "stereo" = true;
-          "reverse" = false;
-          "bar_delimiter" = 0;
-          "monstercat" = true;
-          "waves" = false;
-          "noise_reduction" = 0.3;
-          "input_delay" = 2;
-          "format-icons" = [
-            "▁"
-            "▂"
-            "▃"
-            "▄"
-            "▅"
-            "▆"
-            "▇"
-            "█"
-          ];
-          "actions" = {
-            "on-click-right" = "mode";
-          };
-        };
-        "mpris" = {
-          "format" = "{player_icon}[{position}|{length}] {artist}|{title}";
-          "format-paused" = "{status_icon}{artist}|{title}";
-          max-length = 60;
-          interval = 1;
-          "player-icons" = {
-            "default" = "󰋋 ";
-            "mpv" = "󰋋 ";
-            "spotify_player" = " ";
-          };
-          "status-icons" = {
-            "paused" = "⏸ ";
-          };
-          "ignored-players" = [ ];
-        };
-        "mpd" = {
-          "format" =
-            "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ";
-          "format-disconnected" = "Disconnected ";
-          "format-stopped" = "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ";
-          "unknown-tag" = "N/A";
-          "interval" = 2;
-          "consume-icons" = {
-            "on" = " ";
-          };
-          "random-icons" = {
-            "off" = ''<span color="#f53c3c"></span> '';
-            "on" = " ";
-          };
-          "repeat-icons" = {
-            "on" = " ";
-          };
-          "single-icons" = {
-            "on" = "1 ";
-          };
-          "state-icons" = {
-            "paused" = "";
-            "playing" = "";
-          };
-          "tooltip-format" = "MPD (connected)";
-          "tooltip-format-disconnected" = "MPD (disconnected)";
+          "on-click" = "kitty -e pulsemixer";
         };
       }
     ];
@@ -271,8 +174,8 @@
       }
 
       window#waybar {
-
-          background: #${config.lib.stylix.colors.base00};
+          /* semi-transparente; o blur fica a cargo do layerrule do hyprland */
+          background: alpha(#${config.lib.stylix.colors.base00}, 0.78);
           color: #${config.lib.stylix.colors.base0C};
           border-radius: 0px;
       }
@@ -297,7 +200,7 @@
 
       #workspaces button {
         color: #${config.lib.stylix.colors.base0D};
-        background-color: #${config.lib.stylix.colors.base00};
+        background-color: transparent;
         padding: 0 4px;
         margin: 0 2px;
         border-radius: 0px;
@@ -306,7 +209,7 @@
 
       #workspaces button.active {
         color: #${config.lib.stylix.colors.base0A};
-        background-color: #${config.lib.stylix.colors.base00};
+        background-color: transparent;
         font-weight: bold;
         box-shadow: none;
         text-shadow: none;
@@ -314,7 +217,7 @@
 
       #workspaces button.focused {
         color: #${config.lib.stylix.colors.base00};
-        background-color: #${config.lib.stylix.colors.base00};
+        background-color: transparent;
       }
 
       #workspaces button.urgent {
@@ -323,7 +226,7 @@
       }
 
       #workspaces button:hover {
-        background-color: #${config.lib.stylix.colors.base00};
+        background-color: transparent;
         color: #${config.lib.stylix.colors.base05};
       }
 
@@ -366,27 +269,6 @@
       #clock {
         color: #${config.lib.stylix.colors.base0C};
         margin-right: 12px;
-      }
-
-      #custom-nix-logo {
-        margin-left: 12px;
-      }
-
-      #mpris {
-        color: #${config.lib.stylix.colors.base0A};
-        margin-left: 12px;
-        margin-right: 12px;
-      }
-
-       #custom-media {
-        color: #${config.lib.stylix.colors.base0A};
-        margin-left: 12px;
-        margin-right: 12px;
-      }
-
-      #cava {
-        color: #${config.lib.stylix.colors.base0E};
-        margin: 0 12px;
       }
     '';
   };

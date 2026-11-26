@@ -277,14 +277,12 @@
           "text/x-c"
           "text/x-c++"
         ];
-        figma = [ "x-scheme-handler/figma" ];
       in
       (lib.genAttrs code (_: [ "nvim.desktop" ]))
       // (lib.genAttrs images (_: [ "feh.desktop" ]))
       // (lib.genAttrs archives (_: [ "yazi.desktop" ]))
-      // (lib.genAttrs urls (_: [ "firefox.desktop" ]))
+      // (lib.genAttrs urls (_: [ "org.qutebrowser.qutebrowser.desktop" ]))
       // (lib.genAttrs documents (_: [ "zathura.desktop" ]))
-      // (lib.genAttrs audioVideo (_: [ "mpv.desktop" ]))
-      // (lib.genAttrs figma (_: [ "figma-linux.desktop" ]));
+      // (lib.genAttrs audioVideo (_: [ "mpv.desktop" ]));
   };
 }
